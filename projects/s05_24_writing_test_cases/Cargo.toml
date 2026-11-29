@@ -1,0 +1,6 @@
+[package]
+name = "s05_24_writing_test_cases"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
