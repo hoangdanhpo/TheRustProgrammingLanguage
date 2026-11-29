@@ -1,0 +1,4 @@
+# Cargo workspace: mỗi bài học là một crate trong projects/ hoặc exercises/
+[workspace]
+resolver = "3"
+members = ["projects/*", "exercises/*"]
