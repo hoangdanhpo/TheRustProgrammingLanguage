@@ -1,0 +1,6 @@
+[package]
+name = "s04_21_buffer_overflow_leak"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]

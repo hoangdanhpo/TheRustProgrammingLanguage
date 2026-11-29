@@ -1,0 +1,6 @@
+[package]
+name = "s04_22_data_race_type_safety"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
