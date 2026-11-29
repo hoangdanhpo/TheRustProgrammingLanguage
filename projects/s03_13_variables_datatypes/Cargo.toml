@@ -1,0 +1,6 @@
+[package]
+name = "s03_13_variables_datatypes"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
