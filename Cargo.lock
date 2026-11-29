@@ -9,3 +9,27 @@ version = "0.1.0"
 [[package]]
 name = "s01_04_hello_world"
 version = "0.1.0"
+
+[[package]]
+name = "s02_05_print_macros"
+version = "0.1.0"
+
+[[package]]
+name = "s02_06_format_named_placeholders"
+version = "0.1.0"
+
+[[package]]
+name = "s02_08_cargo_tools"
+version = "0.1.0"
+
+[[package]]
+name = "s02_09_hex_binary"
+version = "0.1.0"
+
+[[package]]
+name = "s02_10_diy2_scientific"
+version = "0.1.0"
+
+[[package]]
+name = "s02_12_raw_strings"
+version = "0.1.0"

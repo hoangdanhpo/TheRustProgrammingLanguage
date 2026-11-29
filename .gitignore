@@ -26,3 +26,7 @@ Thumbs.db
 
 # Binary sinh ra khi chạy rustc trực tiếp
 *.exe
+
+# File thử redirect output (Section 2)
+out.txt
+err.txt

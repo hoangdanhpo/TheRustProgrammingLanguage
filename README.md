@@ -26,3 +26,4 @@ cargo fmt && cargo clippy             # format + lint toàn bộ workspace
 
 - [00 - Thiết lập môi trường](notes/00-setup.md)
 - [Section 1: Introduction](notes/section01-introduction.md): memory safety, Cargo, Hello World, VS Code
+- [Section 2: Prints](notes/section02-prints.md): print!/eprintln!/format!/write!, stdout vs stderr
