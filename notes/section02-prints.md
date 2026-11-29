@@ -4,11 +4,11 @@
 |---|---|---|---|
 | 5 | Print related macros in Rust | [Bài 5](#bài-5-print-related-macros-in-rust) | [s02_05_print_macros](../projects/s02_05_print_macros/src/main.rs) |
 | 6 | format!() and named place holders | [Bài 6](#bài-6-format-and-named-placeholders) | [s02_06_format_named_placeholders](../projects/s02_06_format_named_placeholders/src/main.rs) |
-| 7 | Exercise-diy-1 | | |
+| 7 | Exercise-diy-1 | [Bài 7](#bài-7-exercise-diy-1-máy-tính-emi-trả-góp-hàng-tháng) | [s02_07_diy1_emi](../exercises/s02_07_diy1_emi/src/main.rs) |
 | 8 | Useful cargo tools | [Bài 8](#bài-8-useful-cargo-tools) | [s02_08_cargo_tools](../projects/s02_08_cargo_tools/src/main.rs) |
 | 9 | Printing in hex and binary formats | [Bài 9](#bài-9-printing-in-hex-and-binary-formats) | [s02_09_hex_binary](../projects/s02_09_hex_binary/src/main.rs) |
 | 10 | Exercise-diy-2 | [Bài 10](#bài-10-exercise-diy-2-in-số-thực-dạng-ký-hiệu-khoa-học) | [s02_10_diy2_scientific](../exercises/s02_10_diy2_scientific/src/main.rs) |
-| 11 | Exercise-diy-3 | | |
+| 11 | Exercise-diy-3 | [Bài 11](#bài-11-exercise-diy-3-in-số-dạng-khoa-học-thành-số-thực-bình-thường) | [s02_11_diy3_float](../exercises/s02_11_diy3_float/src/main.rs) |
 | 12 | r and r# tagging of strings | [Bài 12](#bài-12-r-and-r-tagging-of-strings) | [s02_12_raw_strings](../projects/s02_12_raw_strings/src/main.rs) |
 
 ---
@@ -315,6 +315,146 @@ John
         I live in Vietnam
 [7b] My name is John and I am 30 years old, I live in Vietnam
 ```
+
+---
+
+## Bài 7: Exercise-diy-1: Máy tính EMI (trả góp hàng tháng)
+
+> 📝 Code: [exercises/s02_07_diy1_emi/src/main.rs](../exercises/s02_07_diy1_emi/src/main.rs) · chạy: `cargo run -q -p s02_07_diy1_emi`
+> Khung đề của khóa: `niekiran-Rust/examples/emi_calulator_005` · lời giải: `niekiran-Rust/solutions/exercise-diy-1`
+
+### 1. Đề bài
+Khung code có sẵn **4 chỗ `println!(TODOs)`**. Hãy sửa chúng để chương trình:
+1. Hỏi **số tiền vay** (principal)
+2. Hỏi **lãi suất năm** (%)
+3. Hỏi **số tháng** trả góp
+4. In ra **số tiền phải trả mỗi tháng** (EMI), kèm ký hiệu tiền tệ, 2 chữ số thập phân
+
+Phần đọc input và hàm tính toán **đã có sẵn**, bạn chỉ cần viết các dòng `println!`.
+
+### 2. EMI là gì?
+**EMI** (Equated Monthly Installment) = số tiền **trả đều mỗi tháng** khi vay trả góp (gồm cả gốc lẫn lãi).
+
+```
+        P × R × (1+R)^N
+EMI = ───────────────────
+          (1+R)^N − 1
+
+P = số tiền vay
+R = lãi suất THÁNG dạng thập phân = lãi năm / 12 / 100   (10%/năm → 0.00833)
+N = số tháng
+```
+
+Ví dụ: vay **500 triệu**, lãi **10%/năm**, trả trong **12 tháng** → mỗi tháng trả **≈ 43.96 triệu**.
+
+### 3. Lời giải: 4 dòng `println!`
+```rust
+println!("Enter the loan amount (principal):");                                   // TODO 1
+println!("Enter the annual interest rate (as a percentage, e.g., 7 for 7%):");    // TODO 2
+println!("Enter the number of months for repayment:");                            // TODO 3
+println!("The monthly EMI is: {currency_symbol}{emi:.2}");                        // TODO 4
+```
+- TODO 1–3: chỉ là in câu hỏi.
+- TODO 4: dùng **inline placeholder** (Bài 6) + **`.2`** để lấy 2 chữ số thập phân (Bài 9).
+- `currency_symbol` là `char` nên chứa được ký hiệu Unicode như `₹`, `¥`, `₫` (Bài 15). Tôi đổi sang `₫` cho quen.
+
+### 4. Hiểu phần code có sẵn (đọc cho biết, sẽ học kỹ sau)
+
+```rust
+let mut input = String::new();                 // buffer chuỗi rỗng, `mut` vì sẽ ghi vào
+io::stdin().read_line(&mut input)              // đọc 1 dòng từ bàn phím, NỐI vào input
+    .expect("Failed to read line");            // nếu lỗi → dừng chương trình, in thông báo
+let principal: f64 = input.trim()              // bỏ '\n' / '\r\n' và khoảng trắng 2 đầu
+    .parse()                                   // chuỗi → số; kiểu đích lấy từ `: f64`
+    .expect("Input number only!");             // gõ chữ "abc" → dừng, in thông báo
+input.clear();                                 // xóa buffer trước khi đọc lần tiếp
+```
+
+| Bước | Rust | C tương đương |
+|---|---|---|
+| Đọc 1 dòng | `stdin().read_line(&mut input)` | `fgets(buf, sizeof buf, stdin)` |
+| Bỏ ký tự xuống dòng | `.trim()` | `buf[strcspn(buf, "\r\n")] = 0;` |
+| Chuỗi → số | `.parse::<f64>()` | `strtod(buf, &end)` |
+| Xử lý lỗi | `.expect("...")`: **bắt buộc** phải xử lý | `scanf` trả về số item đọc được, **dễ quên kiểm tra** |
+| Lũy thừa | `x.powf(n)` | `pow(x, n)` (`<math.h>`) |
+
+> ⚠️ **Vì sao phải `input.clear()`?** `read_line` **nối thêm** vào cuối chuỗi, không ghi đè. Quên `clear()` thì lần đọc thứ 2 input sẽ thành `"500000000\n10\n"` → `parse()` lỗi.
+>
+> ⚠️ **Vì sao phải `trim()`?** Chuỗi đọc được có kèm `"\r\n"` (Windows) hoặc `"\n"` (Linux). `"10\r\n".parse::<f64>()` sẽ lỗi.
+
+### 5. Code đầy đủ và output
+```rust
+//! Section 2 - Bài 7: Exercise-diy-1 — Máy tính EMI (trả góp hàng tháng)
+//!
+//! Đề: Sửa 4 chỗ `println!(TODOs)` trong khung code của khóa
+//!     (niekiran-Rust/examples/emi_calulator_005) để chương trình:
+//!     hỏi số tiền vay, lãi suất năm (%), số tháng → in ra số tiền trả mỗi tháng.
+//!
+//! Chạy: cargo run -q -p s02_07_diy1_emi
+//! Chạy không cần gõ tay (PowerShell / bash):
+//!     "500000000`n10`n12" | cargo run -q -p s02_07_diy1_emi        (PowerShell)
+//!     printf '500000000\n10\n12\n' | cargo run -q -p s02_07_diy1_emi (bash)
+
+use std::io;
+
+fn main() {
+    let mut input = String::new();
+    let currency_symbol = '₫'; // char 4 byte nên chứa được ký hiệu Unicode: $, £, ¥, ₹, ₫
+
+    // TODO 1 ✅
+    println!("Enter the loan amount (principal):");
+    io::stdin()
+        .read_line(&mut input) // đọc 1 dòng (kèm cả '\n') NỐI vào cuối `input`
+        .expect("Failed to read line");
+    let principal: f64 = input.trim().parse().expect("Input number only!");
+    input.clear(); // xóa buffer, nếu không lần đọc sau sẽ bị nối thêm vào
+
+    // TODO 2 ✅
+    println!("Enter the annual interest rate (as a percentage, e.g., 7 for 7%):");
+    io::stdin()
+        .read_line(&mut input)
+        .expect("Failed to read line");
+    let annual_rate: f64 = input.trim().parse().expect("Input number only!");
+    input.clear();
+
+    // TODO 3 ✅
+    println!("Enter the number of months for repayment:");
+    io::stdin()
+        .read_line(&mut input)
+        .expect("Failed to read line");
+    let months: u32 = input.trim().parse().expect("Input number only!");
+    input.clear();
+
+    let emi = calculate_emi(principal, annual_rate, months);
+    // TODO 4 ✅
+    println!("The monthly EMI is: {currency_symbol}{emi:.2}");
+}
+
+/// EMI = [P x R x (1+R)^N] / [(1+R)^N - 1]
+/// P: số tiền vay, R: lãi suất THÁNG (dạng thập phân), N: số tháng
+fn calculate_emi(principal: f64, annual_rate: f64, months: u32) -> f64 {
+    let monthly_rate = annual_rate / 12.0 / 100.0; // 10%/năm → 0.10/12 mỗi tháng
+    let numerator = principal * monthly_rate * (1.0 + monthly_rate).powf(months as f64);
+    let denominator = (1.0 + monthly_rate).powf(months as f64) - 1.0;
+    numerator / denominator
+}
+```
+
+**Output** (nhập `500000000`, `10`, `12`):
+```
+Enter the loan amount (principal):
+Enter the annual interest rate (as a percentage, e.g., 7 for 7%):
+Enter the number of months for repayment:
+The monthly EMI is: ₫43957943.62
+```
+
+> 💡 Mẹo chạy thử nhanh không cần gõ tay, dùng pipe đưa sẵn input vào stdin:
+> ```powershell
+> "500000000`n10`n12" | cargo run -q -p s02_07_diy1_emi      # PowerShell
+> ```
+> ```bash
+> printf '500000000\n10\n12\n' | cargo run -q -p s02_07_diy1_emi  # Git Bash
+> ```
 
 ---
 
@@ -712,24 +852,17 @@ Hai specifier đã học ở Bài 9:
 Bài này yêu cầu **ghép hai specifier đó thành một**. Câu hỏi là: viết `.2` và `e` theo thứ tự nào bên trong `{: }`?
 
 ### 3. Cách làm
-1. Mở [exercises/s02_10_diy2_scientific/src/main.rs](../exercises/s02_10_diy2_scientific/src/main.rs). Khung code đã có sẵn, hiện đang in ra `12345.6789`.
+1. Mở [exercises/s02_10_diy2_scientific/src/main.rs](../exercises/s02_10_diy2_scientific/src/main.rs). File này giờ đã chứa lời giải.
 2. Sửa `{}` ở dòng có `TODO`.
 3. Chạy `cargo run -q -p s02_10_diy2_scientific` cho tới khi output là `1.23e4`.
 
-<details>
-<summary>💡 Gợi ý 1 (bấm để mở)</summary>
-
+**💡 Gợi ý 1:**
 Nhìn lại cú pháp ở Bài 9: phần **độ chính xác** (`.2`) luôn đứng **trước** phần **kiểu hiển thị** (`x`, `b`, `e`...).
-</details>
 
-<details>
-<summary>💡 Gợi ý 2 (bấm để mở)</summary>
-
+**💡 Gợi ý 2:**
 Thử luôn các biến thể: chữ hoa `E`, đổi `.2` thành `.4` hoặc `.0`, rồi xem output thay đổi thế nào.
-</details>
 
-<details>
-<summary>✅ Lời giải (chỉ mở sau khi đã tự làm)</summary>
+#### ✅ Lời giải
 
 ```rust
 fn main() {
@@ -748,7 +881,6 @@ Thử với `12345.6789` (đã chạy trên máy):
 | `{:.2E}` | `1.23E4` |
 | `{:.4e}` | `1.2346e4` (có làm tròn) |
 | `{:.0e}` | `1e4` |
-</details>
 
 ### 4. 🆚 So sánh với C
 ```c
@@ -758,6 +890,77 @@ printf("%.2e\n", 12345.6789);   // C in ra:    1.23e+04
 println!("{:.2e}", 12345.6789); // Rust in ra: 1.23e4
 ```
 Ý tưởng giống nhau (`.2` = độ chính xác, `e` = kiểu khoa học), nhưng Rust **không in dấu `+`** và **không đệm số 0** trước số mũ.
+
+---
+
+## Bài 11: Exercise-diy-3: In số dạng khoa học thành số thực bình thường
+
+> 📝 Code: [exercises/s02_11_diy3_float/src/main.rs](../exercises/s02_11_diy3_float/src/main.rs) · chạy: `cargo run -q -p s02_11_diy3_float`
+> Lời giải của khóa: `niekiran-Rust/solutions/exercise-diy-3.rs`
+
+### 1. Đề bài
+Cho biến `float_value = 3.148e2` (viết bằng ký hiệu khoa học ngay trong source code). In ra ở **dạng thập phân bình thường**, **1 chữ số** sau dấu phẩy.
+
+**Output mong muốn:** `314.8`
+
+Đây là bài **ngược lại** với Exercise-diy-2 (Bài 10): diy-2 đổi số thường thành dạng `e`, còn bài này đổi dạng `e` thành số thường.
+
+### 2. Kiến thức cần dùng
+- **Literal khoa học trong code:** `3.148e2` = 3.148 × 10² = **314.8**, kiểu mặc định `f64`. Bản chất vẫn là một số `f64` bình thường, chữ `e` chỉ là **cách viết** trong source code.
+- **Format specifier** `{:.1}`: 1 chữ số thập phân (Bài 9).
+
+🆚 **So với C:** giống hệt, `double v = 3.148e2; printf("%.1f\n", v);`
+
+### 3. Lời giải
+```rust
+let float_value = 3.148e2;       // = 314.8
+println!("{:.1}", float_value);  // 314.8
+```
+
+So sánh các specifier khác (đã chạy trên máy):
+
+| Specifier | Output |
+|---|---|
+| `{}` | `314.8` (in tự nhiên, không còn dạng `e`) |
+| `{:.1}` | `314.8` ✅ |
+| `{:.3}` | `314.800` |
+| `{:e}` | `3.148e2` |
+| `{:.0}` | `315` (làm tròn) |
+
+> 💡 Ghi nhớ: cách bạn **viết** số trong code (`3.148e2` hay `314.8`) **không ảnh hưởng** tới cách số được **in ra**. Cách in chỉ do **format specifier** quyết định.
+
+### 4. Code đầy đủ và output
+```rust
+//! Section 2 - Bài 11: Exercise-diy-3 — In số dạng khoa học thành số thực bình thường
+//!
+//! Đề: Cho 3.148e2 (= 3.148 x 10^2), in ra dạng thập phân với 1 chữ số sau dấu phẩy.
+//! Output mong muốn: 314.8
+//!
+//! Chạy: cargo run -q -p s02_11_diy3_float
+
+fn main() {
+    // Số thực viết bằng ký hiệu khoa học ngay trong source code
+    let float_value = 3.148e2; // = 3.148 x 10^2 = 314.8 (kiểu f64)
+
+    // Lời giải: {:.1} → 1 chữ số thập phân
+    println!("{:.1}", float_value);
+
+    // Thử thêm để so sánh
+    println!("{{}}     → {}", float_value);
+    println!("{{:.3}}  → {:.3}", float_value);
+    println!("{{:e}}   → {:e}", float_value);
+    println!("{{:.0}}  → {:.0}", float_value);
+}
+```
+
+**Output:**
+```
+314.8
+{}     → 314.8
+{:.3}  → 314.800
+{:e}   → 3.148e2
+{:.0}  → 315
+```
 
 ---
 

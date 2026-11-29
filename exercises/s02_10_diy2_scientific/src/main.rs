@@ -9,6 +9,9 @@
 fn main() {
     let float_value = 12345.6789;
 
-    // TODO: sửa format specifier `{}` để in ra 1.23e4
-    println!("Scientific notation (2 decimal places): {}", float_value);
+    // Lời giải: .2 (độ chính xác) đứng TRƯỚC e (kiểu hiển thị) → {:.2e}
+    println!(
+        "Scientific notation (2 decimal places): {:.2e}",
+        float_value
+    );
 }
