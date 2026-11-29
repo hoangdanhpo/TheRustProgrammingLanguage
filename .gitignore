@@ -23,3 +23,6 @@ target
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Binary sinh ra khi chạy rustc trực tiếp
+*.exe

@@ -16,7 +16,7 @@ Kho lưu trữ tài liệu và source code khi học khóa **Master The Rust Pro
 ## Bắt đầu nhanh
 
 ```sh
-cargo run -p hello_world              # chạy crate hello_world
+cargo run -p s01_04_hello_world       # chạy crate hello world
 cargo new projects/s02_variables      # tạo crate cho bài mới (tự vào workspace)
 cargo new --lib exercises/ex01_xxx    # tạo crate dạng thư viện cho bài tập
 cargo fmt && cargo clippy             # format + lint toàn bộ workspace
@@ -25,3 +25,4 @@ cargo fmt && cargo clippy             # format + lint toàn bộ workspace
 ## Mục lục ghi chú
 
 - [00 - Thiết lập môi trường](notes/00-setup.md)
+- [Section 1: Introduction](notes/section01-introduction.md): memory safety, Cargo, Hello World, VS Code

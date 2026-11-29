@@ -1,7 +1,21 @@
 {
+  // Thụt lề: 4 dấu cách, không dùng Tab (theo bài giảng S1.4)
+  "editor.insertSpaces": true,
+  "editor.tabSize": 4,
+  "editor.detectIndentation": false,
+
   "editor.formatOnSave": true,
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+
+  // rust-analyzer
   "[rust]": { "editor.defaultFormatter": "rust-lang.rust-analyzer" },
   "rust-analyzer.check.command": "clippy",
   "rust-analyzer.inlayHints.typeHints.enable": true,
-  "files.eol": "\n"
+
+  // Code Runner: chạy bằng cargo thay vì rustc để không sinh main.exe trong src/
+  "code-runner.executorMap": { "rust": "cargo run -q" },
+  "code-runner.runInTerminal": true,
+  "code-runner.saveFileBeforeRun": true,
+  "code-runner.clearPreviousOutput": true
 }

@@ -3,5 +3,9 @@
 version = 4
 
 [[package]]
-name = "hello_world"
+name = "s01_02_memory_safety"
+version = "0.1.0"
+
+[[package]]
+name = "s01_04_hello_world"
 version = "0.1.0"
