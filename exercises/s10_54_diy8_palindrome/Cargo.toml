@@ -1,0 +1,6 @@
+[package]
+name = "s10_54_diy8_palindrome"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]

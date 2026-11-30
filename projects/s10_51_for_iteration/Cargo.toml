@@ -1,0 +1,6 @@
+[package]
+name = "s10_51_for_iteration"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
