@@ -44,3 +44,6 @@ cargo fmt && cargo clippy             # format + lint toàn bộ workspace
 - [Section 17: Lifetimes](notes/section17-lifetimes.md): scope vs lifetime, annotation, elision rules, struct/method lifetimes, const vs static
 - [Section 18: Traits](notes/section18-traits.md): trait, default method, associated type, Display, trait bound, trait object, vtable, Box<dyn>
 - [Section 19: Closures and Iterators](notes/section19-closures.md): closure, capture, Fn/FnMut/FnOnce, closure trong struct, Iterator/IntoIterator, custom iterator, map/filter/collect, FromIterator
+- [Section 20: Packages, Crates and Modules](notes/section20-packages-crates-modules.md): package/crate, Cargo.toml, SemVer, dependencies & features, editions, module, privacy, mod.rs, re-export
+- [Section 21: Smart Pointers and Raw Pointers](notes/section21-smart-pointers.md): *const/*mut, unsafe, Box<T>, DST, Box<[T]>, Box<dyn Trait>, into_raw/from_raw, recursive types, Rc/Weak, Deref/DerefMut, RefCell
+- [Section 22: Macros](notes/section22-macros.md): metaprogramming, macro_rules!, token tree, fragment specifier, repetition, stringify!, macro_export, boilerplate (new/getter/setter, paste), hygiene — đang cập nhật

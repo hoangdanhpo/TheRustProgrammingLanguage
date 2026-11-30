@@ -3,6 +3,16 @@
 version = 4
 
 [[package]]
+name = "legacy_2015"
+version = "0.1.0"
+
+[[package]]
+name = "paste"
+version = "1.0.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
+
+[[package]]
 name = "s01_02_memory_safety"
 version = "0.1.0"
 
@@ -576,4 +586,158 @@ version = "0.1.0"
 
 [[package]]
 name = "s19_157_filter"
+version = "0.1.0"
+
+[[package]]
+name = "s20_158_package_layout"
+version = "0.1.0"
+
+[[package]]
+name = "s20_159_semver"
+version = "0.1.0"
+
+[[package]]
+name = "s20_160_weather_report"
+version = "0.1.0"
+
+[[package]]
+name = "s20_161_features"
+version = "0.1.0"
+
+[[package]]
+name = "s20_162_editions"
+version = "0.1.0"
+dependencies = [
+ "legacy_2015",
+]
+
+[[package]]
+name = "s20_163_modules"
+version = "0.1.0"
+
+[[package]]
+name = "s20_164_privacy"
+version = "0.1.0"
+
+[[package]]
+name = "s20_165_struct_encapsulation"
+version = "0.1.0"
+
+[[package]]
+name = "s20_166_shapes_files"
+version = "0.1.0"
+
+[[package]]
+name = "s20_167_reexport"
+version = "0.1.0"
+
+[[package]]
+name = "s21_168_raw_pointers"
+version = "0.1.0"
+
+[[package]]
+name = "s21_169_box_basics"
+version = "0.1.0"
+
+[[package]]
+name = "s21_170_box_string"
+version = "0.1.0"
+
+[[package]]
+name = "s21_171_dst"
+version = "0.1.0"
+
+[[package]]
+name = "s21_172_boxed_slice"
+version = "0.1.0"
+
+[[package]]
+name = "s21_173_box_dyn_trait"
+version = "0.1.0"
+
+[[package]]
+name = "s21_174_hetero_vec"
+version = "0.1.0"
+
+[[package]]
+name = "s21_175_box_raw"
+version = "0.1.0"
+
+[[package]]
+name = "s21_176_borrow_box"
+version = "0.1.0"
+
+[[package]]
+name = "s21_177_recursive_types"
+version = "0.1.0"
+
+[[package]]
+name = "s21_178_rc_basics"
+version = "0.1.0"
+
+[[package]]
+name = "s21_179_rc_weak"
+version = "0.1.0"
+
+[[package]]
+name = "s21_180_mutating_rc"
+version = "0.1.0"
+
+[[package]]
+name = "s21_181_interior_mutability"
+version = "0.1.0"
+
+[[package]]
+name = "s22_182_macro_intro"
+version = "0.1.0"
+
+[[package]]
+name = "s22_183_declarative_macros"
+version = "0.1.0"
+
+[[package]]
+name = "s22_184_macro_expand"
+version = "0.1.0"
+
+[[package]]
+name = "s22_185_token_trees"
+version = "0.1.0"
+
+[[package]]
+name = "s22_186_macro_rule_binding"
+version = "0.1.0"
+
+[[package]]
+name = "s22_187_two_names"
+version = "0.1.0"
+
+[[package]]
+name = "s22_188_repetition"
+version = "0.1.0"
+
+[[package]]
+name = "s22_189_repetition_3plus"
+version = "0.1.0"
+
+[[package]]
+name = "s22_190_fragment_specifiers"
+version = "0.1.0"
+
+[[package]]
+name = "s22_191_macro_example2"
+version = "0.1.0"
+
+[[package]]
+name = "s22_192_struct_with_new"
+version = "0.1.0"
+
+[[package]]
+name = "s22_193_getters_setters"
+version = "0.1.0"
+dependencies = [
+ "paste",
+]
+
+[[package]]
+name = "s22_194_macro_hygiene"
 version = "0.1.0"
