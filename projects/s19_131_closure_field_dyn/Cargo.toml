@@ -1,0 +1,6 @@
+[package]
+name = "s19_131_closure_field_dyn"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
