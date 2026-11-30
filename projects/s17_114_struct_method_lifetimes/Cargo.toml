@@ -1,0 +1,6 @@
+[package]
+name = "s17_114_struct_method_lifetimes"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
