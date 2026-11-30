@@ -1,0 +1,6 @@
+[package]
+name = "s14_83_vec_splice_append_extend"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]

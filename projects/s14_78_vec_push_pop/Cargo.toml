@@ -1,0 +1,6 @@
+[package]
+name = "s14_78_vec_push_pop"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
