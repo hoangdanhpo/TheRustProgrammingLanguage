@@ -1,0 +1,6 @@
+[package]
+name = "s08_44_string_indexing"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]

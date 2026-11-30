@@ -1,0 +1,6 @@
+[package]
+name = "s08_47_diy7_password_part3"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
