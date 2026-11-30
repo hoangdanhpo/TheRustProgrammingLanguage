@@ -1,0 +1,8 @@
+[package]
+name = "s20_162_editions"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Path dependency: một package khác nằm ngay trong thư mục này, edition 2015
+legacy_2015 = { path = "legacy_2015" }

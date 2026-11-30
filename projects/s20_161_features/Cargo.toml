@@ -1,0 +1,13 @@
+[package]
+name = "s20_161_features"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+# Feature = cờ biên dịch có điều kiện, bật bằng `--features ...`
+[features]
+default = []          # mặc định: không bật feature nào
+json = []             # bật code xuất JSON
+verbose = []          # bật log chi tiết
+all = ["json", "verbose"]   # feature gộp: bật "all" = bật cả hai

@@ -1,0 +1,9 @@
+[package]
+name = "s20_158_package_layout"
+version = "0.1.0"
+edition = "2024"
+# Package có 3 binary (main.rs + src/bin/*.rs) → không có dòng này thì `cargo run`
+# báo lỗi "could not determine which binary to run"
+default-run = "s20_158_package_layout"
+
+[dependencies]

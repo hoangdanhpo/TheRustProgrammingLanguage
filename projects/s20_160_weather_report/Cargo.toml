@@ -1,0 +1,23 @@
+[package]
+name = "s20_160_weather_report"
+version = "0.1.0"
+edition = "2024"
+# Nhiều binary → chọn binary chạy khi gõ `cargo run` không có --bin
+default-run = "s20_160_weather_app"
+
+[dependencies]
+
+# [[bin]] = MẢNG bảng (array of tables): mỗi khối là MỘT binary.
+# Dùng để đổi tên exe / đường dẫn file gốc. (Viết [bin] một ngoặc là sai cú pháp.)
+# Tên binary phải duy nhất trong cả workspace (dùng chung target/) → thêm tiền tố s20_160_.
+[[bin]]
+name = "s20_160_weather_app"
+path = "src/main.rs"
+
+[[bin]]
+name = "s20_160_report_app"
+path = "src/bin/report.rs"
+
+[[bin]]
+name = "s20_160_alert"
+path = "src/bin/alert.rs"
