@@ -40,7 +40,7 @@
 | 156 | Implementing Trait 'FromIterator' on a type | [Bài 156](#bài-156-implementing-trait-fromiterator-on-a-type) | [s19_155_from_iterator_summary](../exercises/s19_155_from_iterator_summary/src/main.rs) |
 | 157 | filter() | [Bài 157](#bài-157-filter) | [s19_157_filter](../projects/s19_157_filter/src/main.rs) |
 
-> 📝 Bảng **Tổng kết Section 19** sẽ được thêm khi section kết thúc.
+➡️ [Tổng kết Section 19](#-tổng-kết-section-19-closures-and-iterators)
 
 **Bạn đã dùng closure từ trước** (chưa gọi tên): `catch_unwind(|| ...)` (Bài 21), `filter`, `retain`, `split`, `extract_if`, `or_insert_with(|| ...)`, `ok_or_else(|| ...)`, `map_err(|e| ...)`... Section này giải thích **chúng là gì và hoạt động thế nào**.
 
@@ -7158,3 +7158,23 @@ fn main() {
 | Họ hàng | `filter_map`, `count`, `partition`, `retain`, `copied` / `cloned` |
 
 > 🔑 **Ý quan trọng nhất:** `filter` **chọn** phần tử. Muốn vừa chọn vừa đổi kiểu thì dùng `filter_map`.
+
+---
+
+## 🏁 Tổng kết Section 19: Closures and Iterators
+
+| Chủ đề | Nhớ gì |
+|---|---|
+| Closure | Hàm ẩn danh `\|x\| x + 1`, bắt được biến bên ngoài · kiểu tham số tự suy từ lần gọi đầu · mỗi closure là **một kiểu riêng** (2 closure giống hệt vẫn khác kiểu) |
+| Cách bắt biến | Mượn đọc (`&`) · mượn sửa (`&mut`, closure phải `let mut`) · `move` (chuyển quyền sở hữu; kiểu Copy thì là bản sao) · closure = struct ẩn danh chứa phần bắt được (0 byte nếu không bắt gì) |
+| Fn / FnMut / FnOnce | `Fn` đọc · `FnMut` sửa · `FnOnce` tiêu thụ (gọi 1 lần) · thứ bậc Fn ⊂ FnMut ⊂ FnOnce: nhận `FnOnce` là rộng nhất |
+| Truyền closure | `fn(i32) -> i32` (con trỏ hàm, chỉ khi không bắt biến) · generic `F: Fn(..)` (tĩnh, nhanh) · `&dyn Fn` / `Box<dyn Fn>` (động) |
+| Closure trong struct | `Box<dyn Fn(..)>` (chứa chung Vec được, cần heap, ngầm `'static`) vs generic `F` (không heap, mỗi instance một kiểu) · gọi bằng `(s.action)(x)` |
+| Iterator | Trait `Iterator { type Item; fn next(&mut self) -> Option<Item> }` · `for` = `into_iter()` + gọi `next()` tới khi `None` |
+| IntoIterator | "Chuyển kiểu thành iterator" · cài cho `T`, `&T`, `&mut T` → `for x in c` / `&c` / `&mut c` · iterator tự viết cần struct giữ trạng thái |
+| iter / iter_mut / into_iter | `&T` / `&mut T` / `T` (tiêu thụ) · HashMap: `(&K, &mut V)` · String không có `iter()`: dùng `chars()`, `bytes()` |
+| Adaptor (lười) | `map`, `filter`, `take`, `skip`, `enumerate`, `zip`, `filter_map`… · không chạy cho tới khi bị tiêu thụ · `filter` nhận `&Item` (với `iter()` là `&&T`) |
+| Consumer | `collect`, `sum`, `count`, `max`, `find`, `position`, `for_each` · `collect` cần kiểu đích (`Vec<_>`, `HashMap`, `String`, `Result<Vec<_>, _>`) |
+| FromIterator | Quyết định `collect()` tạo kiểu đích ra sao · tự cài được cho kiểu của bạn |
+| Bẫy | `map` để sửa dữ liệu (lười, không chạy) · `return` trong `for_each` = `continue` · dùng lại iterator đã tiêu thụ (`E0382`) |
+| Embedded | Closure generic không cần heap · bảng `[fn(u8); N]` cho handler · chuỗi iterator compile ra vòng lặp nhanh như viết tay · `heapless` cho `collect` trên `no_std` |
