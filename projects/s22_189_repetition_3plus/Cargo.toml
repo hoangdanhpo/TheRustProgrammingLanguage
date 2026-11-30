@@ -1,0 +1,6 @@
+[package]
+name = "s22_189_repetition_3plus"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]

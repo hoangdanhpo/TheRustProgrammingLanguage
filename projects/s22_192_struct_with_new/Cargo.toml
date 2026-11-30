@@ -1,0 +1,6 @@
+[package]
+name = "s22_192_struct_with_new"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
