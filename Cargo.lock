@@ -19,6 +19,10 @@ name = "s02_06_format_named_placeholders"
 version = "0.1.0"
 
 [[package]]
+name = "s02_07_diy1_emi"
+version = "0.1.0"
+
+[[package]]
 name = "s02_08_cargo_tools"
 version = "0.1.0"
 
@@ -31,5 +35,545 @@ name = "s02_10_diy2_scientific"
 version = "0.1.0"
 
 [[package]]
+name = "s02_11_diy3_float"
+version = "0.1.0"
+
+[[package]]
 name = "s02_12_raw_strings"
+version = "0.1.0"
+
+[[package]]
+name = "s03_13_variables_datatypes"
+version = "0.1.0"
+
+[[package]]
+name = "s03_14_as_ascii"
+version = "0.1.0"
+
+[[package]]
+name = "s03_15_char_bool"
+version = "0.1.0"
+
+[[package]]
+name = "s03_17_arrays"
+version = "0.1.0"
+
+[[package]]
+name = "s03_18_diy5_time"
+version = "0.1.0"
+
+[[package]]
+name = "s03_19_arithmetic"
+version = "0.1.0"
+
+[[package]]
+name = "s03_20_functions"
+version = "0.1.0"
+
+[[package]]
+name = "s04_21_buffer_overflow_leak"
+version = "0.1.0"
+
+[[package]]
+name = "s04_22_data_race_type_safety"
+version = "0.1.0"
+
+[[package]]
+name = "s05_23_tdd_battery"
+version = "0.1.0"
+
+[[package]]
+name = "s05_23_unit_testing"
+version = "0.1.0"
+
+[[package]]
+name = "s05_24_writing_test_cases"
+version = "0.1.0"
+
+[[package]]
+name = "s05_25_assert_macros"
+version = "0.1.0"
+
+[[package]]
+name = "s05_26_writing_test_cases_contd"
+version = "0.1.0"
+
+[[package]]
+name = "s06_28_references"
+version = "0.1.0"
+
+[[package]]
+name = "s06_29_borrowing"
+version = "0.1.0"
+
+[[package]]
+name = "s06_30_slices"
+version = "0.1.0"
+
+[[package]]
+name = "s06_31_slice_methods"
+version = "0.1.0"
+
+[[package]]
+name = "s07_32_if_else"
+version = "0.1.0"
+
+[[package]]
+name = "s07_33_match"
+version = "0.1.0"
+
+[[package]]
+name = "s07_34_diy6_grades"
+version = "0.1.0"
+
+[[package]]
+name = "s07_35_if_let"
+version = "0.1.0"
+
+[[package]]
+name = "s07_36_comparison_logical"
+version = "0.1.0"
+
+[[package]]
+name = "s07_37_bitwise"
+version = "0.1.0"
+
+[[package]]
+name = "s07_38_diy6_2_rgb565"
+version = "0.1.0"
+
+[[package]]
+name = "s08_39_strings"
+version = "0.1.0"
+
+[[package]]
+name = "s08_40_utf8"
+version = "0.1.0"
+
+[[package]]
+name = "s08_41_string_slice"
+version = "0.1.0"
+
+[[package]]
+name = "s08_42_string_slice_conversion"
+version = "0.1.0"
+
+[[package]]
+name = "s08_43_string_concat"
+version = "0.1.0"
+
+[[package]]
+name = "s08_44_string_indexing"
+version = "0.1.0"
+
+[[package]]
+name = "s08_45_diy7_password"
+version = "0.1.0"
+
+[[package]]
+name = "s08_46_diy7_password_part2"
+version = "0.1.0"
+
+[[package]]
+name = "s08_47_diy7_password_part3"
+version = "0.1.0"
+
+[[package]]
+name = "s09_48_ownership_move_copy"
+version = "0.1.0"
+
+[[package]]
+name = "s09_49_call_by_value_reference"
+version = "0.1.0"
+
+[[package]]
+name = "s10_50_loops"
+version = "0.1.0"
+
+[[package]]
+name = "s10_51_for_iteration"
+version = "0.1.0"
+
+[[package]]
+name = "s10_52_solution"
+version = "0.1.0"
+
+[[package]]
+name = "s10_53_while"
+version = "0.1.0"
+
+[[package]]
+name = "s10_54_diy8_palindrome"
+version = "0.1.0"
+
+[[package]]
+name = "s11_55_tuples"
+version = "0.1.0"
+
+[[package]]
+name = "s11_56_tuple_patterns"
+version = "0.1.0"
+
+[[package]]
+name = "s11_57_tuple_match_move"
+version = "0.1.0"
+
+[[package]]
+name = "s11_58_ref_keyword"
+version = "0.1.0"
+
+[[package]]
+name = "s11_59_diy9_sort_tuples"
+version = "0.1.0"
+
+[[package]]
+name = "s11_60_diy10_tuple_match"
+version = "0.1.0"
+
+[[package]]
+name = "s12_61_struct_basics"
+version = "0.1.0"
+
+[[package]]
+name = "s12_62_struct_move_copy"
+version = "0.1.0"
+
+[[package]]
+name = "s12_63_struct_default"
+version = "0.1.0"
+
+[[package]]
+name = "s12_64_tuple_unit_struct"
+version = "0.1.0"
+
+[[package]]
+name = "s12_65_struct_methods"
+version = "0.1.0"
+
+[[package]]
+name = "s12_66_constructor"
+version = "0.1.0"
+
+[[package]]
+name = "s12_67_struct_patterns"
+version = "0.1.0"
+
+[[package]]
+name = "s12_68_struct_ref_at"
+version = "0.1.0"
+
+[[package]]
+name = "s13_69_enums"
+version = "0.1.0"
+
+[[package]]
+name = "s13_70_enum_methods"
+version = "0.1.0"
+
+[[package]]
+name = "s13_71_enum_patterns"
+version = "0.1.0"
+
+[[package]]
+name = "s13_72_option"
+version = "0.1.0"
+
+[[package]]
+name = "s13_73_option_usage"
+version = "0.1.0"
+
+[[package]]
+name = "s13_88_result"
+version = "0.1.0"
+
+[[package]]
+name = "s14_74_vectors_intro"
+version = "0.1.0"
+
+[[package]]
+name = "s14_75_vec_internals"
+version = "0.1.0"
+
+[[package]]
+name = "s14_76_vec_indexing"
+version = "0.1.0"
+
+[[package]]
+name = "s14_77_vec_slice"
+version = "0.1.0"
+
+[[package]]
+name = "s14_78_vec_push_pop"
+version = "0.1.0"
+
+[[package]]
+name = "s14_79_diy11_weather_station"
+version = "0.1.0"
+
+[[package]]
+name = "s14_80_vec_drain"
+version = "0.1.0"
+
+[[package]]
+name = "s14_81_vec_retain"
+version = "0.1.0"
+
+[[package]]
+name = "s14_82_vec_split"
+version = "0.1.0"
+
+[[package]]
+name = "s14_83_vec_splice_append_extend"
+version = "0.1.0"
+
+[[package]]
+name = "s14_84_vec_compare_prepend"
+version = "0.1.0"
+
+[[package]]
+name = "s14_85_vecdeque"
+version = "0.1.0"
+
+[[package]]
+name = "s14_86_hashmap"
+version = "0.1.0"
+
+[[package]]
+name = "s14_87_hashmap_word_count"
+version = "0.1.0"
+
+[[package]]
+name = "s15_101_map_err"
+version = "0.1.0"
+
+[[package]]
+name = "s15_102_error_from"
+version = "0.1.0"
+
+[[package]]
+name = "s15_103_diy12_inventory"
+version = "0.1.0"
+
+[[package]]
+name = "s15_89_result_error_handling"
+version = "0.1.0"
+
+[[package]]
+name = "s15_90_result_exercise"
+version = "0.1.0"
+
+[[package]]
+name = "s15_91_question_mark"
+version = "0.1.0"
+
+[[package]]
+name = "s15_92_option_to_result"
+version = "0.1.0"
+
+[[package]]
+name = "s15_93_unwrap_expect"
+version = "0.1.0"
+
+[[package]]
+name = "s15_94_unwrap_err_or"
+version = "0.1.0"
+
+[[package]]
+name = "s15_95_std_error_types"
+version = "0.1.0"
+
+[[package]]
+name = "s15_96_io_error"
+version = "0.1.0"
+
+[[package]]
+name = "s15_97_parse_int_error"
+version = "0.1.0"
+
+[[package]]
+name = "s15_99_error_conversion"
+version = "0.1.0"
+
+[[package]]
+name = "s16_105_generic_functions"
+version = "0.1.0"
+
+[[package]]
+name = "s16_106_multiple_type_params"
+version = "0.1.0"
+
+[[package]]
+name = "s16_107_generic_struct_enum"
+version = "0.1.0"
+
+[[package]]
+name = "s16_108_diy13_generic_stack"
+version = "0.1.0"
+
+[[package]]
+name = "s17_109_lifetime_scope"
+version = "0.1.0"
+
+[[package]]
+name = "s17_110_lifetime_annotations"
+version = "0.1.0"
+
+[[package]]
+name = "s17_111_lifetime_elision"
+version = "0.1.0"
+
+[[package]]
+name = "s17_112_struct_lifetimes"
+version = "0.1.0"
+
+[[package]]
+name = "s17_113_struct_lifetimes_fn"
+version = "0.1.0"
+
+[[package]]
+name = "s17_114_struct_method_lifetimes"
+version = "0.1.0"
+
+[[package]]
+name = "s17_115_const_static"
+version = "0.1.0"
+
+[[package]]
+name = "s18_116_traits_intro"
+version = "0.1.0"
+
+[[package]]
+name = "s18_117_associated_types"
+version = "0.1.0"
+
+[[package]]
+name = "s18_118_display_trait"
+version = "0.1.0"
+
+[[package]]
+name = "s18_121_trait_bounds"
+version = "0.1.0"
+
+[[package]]
+name = "s18_122_trait_objects_vtable"
+version = "0.1.0"
+
+[[package]]
+name = "s18_123_box_dyn"
+version = "0.1.0"
+
+[[package]]
+name = "s18_124_box_dyn_layout"
+version = "0.1.0"
+
+[[package]]
+name = "s19_125_closures_intro"
+version = "0.1.0"
+
+[[package]]
+name = "s19_126_closure_capture"
+version = "0.1.0"
+
+[[package]]
+name = "s19_127_closure_traits"
+version = "0.1.0"
+
+[[package]]
+name = "s19_128_closure_copy_move"
+version = "0.1.0"
+
+[[package]]
+name = "s19_129_closure_args_fnptr"
+version = "0.1.0"
+
+[[package]]
+name = "s19_130_closure_args_generic"
+version = "0.1.0"
+
+[[package]]
+name = "s19_131_closure_field_dyn"
+version = "0.1.0"
+
+[[package]]
+name = "s19_132_closure_layout"
+version = "0.1.0"
+
+[[package]]
+name = "s19_133_closure_types"
+version = "0.1.0"
+
+[[package]]
+name = "s19_134_tax_calculator"
+version = "0.1.0"
+
+[[package]]
+name = "s19_135_closure_field_generic"
+version = "0.1.0"
+
+[[package]]
+name = "s19_136_event_handling"
+version = "0.1.0"
+
+[[package]]
+name = "s19_137_iterators_intro"
+version = "0.1.0"
+
+[[package]]
+name = "s19_138_iterator_vs_intoiterator"
+version = "0.1.0"
+
+[[package]]
+name = "s19_139_iterator_trait"
+version = "0.1.0"
+
+[[package]]
+name = "s19_140_custom_iterator"
+version = "0.1.0"
+
+[[package]]
+name = "s19_141_iterate_by_value_ref"
+version = "0.1.0"
+
+[[package]]
+name = "s19_142_refactor_next"
+version = "0.1.0"
+
+[[package]]
+name = "s19_143_priority_iterator"
+version = "0.1.0"
+
+[[package]]
+name = "s19_145_into_iterator_cars"
+version = "0.1.0"
+
+[[package]]
+name = "s19_149_iterator_methods"
+version = "0.1.0"
+
+[[package]]
+name = "s19_150_for_each_vs_for"
+version = "0.1.0"
+
+[[package]]
+name = "s19_151_iter_methods_by_collection"
+version = "0.1.0"
+
+[[package]]
+name = "s19_152_iterator_adapters"
+version = "0.1.0"
+
+[[package]]
+name = "s19_153_map_examples"
+version = "0.1.0"
+
+[[package]]
+name = "s19_154_collect"
+version = "0.1.0"
+
+[[package]]
+name = "s19_155_from_iterator_summary"
+version = "0.1.0"
+
+[[package]]
+name = "s19_157_filter"
 version = "0.1.0"
