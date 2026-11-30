@@ -1,0 +1,6 @@
+[package]
+name = "s12_68_struct_ref_at"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
