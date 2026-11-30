@@ -1,0 +1,6 @@
+[package]
+name = "s15_101_map_err"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
