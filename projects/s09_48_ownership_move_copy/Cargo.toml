@@ -1,0 +1,6 @@
+[package]
+name = "s09_48_ownership_move_copy"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
