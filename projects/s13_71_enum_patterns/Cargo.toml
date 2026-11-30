@@ -1,0 +1,6 @@
+[package]
+name = "s13_71_enum_patterns"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
